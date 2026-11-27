@@ -29,3 +29,17 @@ h1{
     background-color: #5BC0BE;
     border: 2px solid #5BC0BE;
 }
+div{
+    margin-bottom: 20px;
+    border-radius: 10px;
+    padding: 10px;
+
+}
+   .button{
+    height: 50px;
+    width: 120px;
+    border-radius: 10px;
+    background-color: #3A506B;
+    border: 2px solid #3A506B;
+   }
+    
