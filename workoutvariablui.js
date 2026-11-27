@@ -1,3 +1,3 @@
 let STARTTIME=0
 let ID=0
-let MARKES=[]
+let MARKERS=[]
