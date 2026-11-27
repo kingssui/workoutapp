@@ -17,13 +17,18 @@
 <body>
     <h1>Workout Plan</h1>
     <p>Plan a route, run it, see how you did.</p>
-    <div>
+    <div class="card">
         <h2>map</h2>
+        <div>
+        <input id="startlocation" placeholder="Enter start location"> </input>
+        <input id="endlocation" placeholder="Enter end location"> </input>
+        <button id="set">set</button>
+        </div>
         <div id="map" style="width: 400px; height: 400px;"></div>
         <p>Tap the map to set your start point.</p>
-        <button>reset</button>
+        <button class="reset">reset</button>
     </div>
-    <div>
+    <div class="card">
         <h1 id="timer">00:00</h1>
         <p>set start and end to see distance</p>
         <section>
@@ -32,7 +37,7 @@
         </section>
         <p>Preview runs the clock ×60 so you can see results fast.</p>
     </div>
-    <div>
+    <div class="card">
         <h1>Today vs your last 3 runs</h1>
         <p>chart is here</p>
         <p>Bars show run quality (%). Distance is under each bar.</p>
