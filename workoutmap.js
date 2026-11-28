@@ -1,6 +1,6 @@
 import { Map as LeafletMap, TileLayer, Marker } from "leaflet";
 import { GeoJSON } from "leaflet";
-const map = new LeafletMap("map").setView([-1.2864, 36.8172], 10);
+const map = new LeafletMap("map").setView([ -1.2921, 36.8219 ], 10);
 
 new TileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   attribution:
@@ -34,11 +34,16 @@ setbutton.addEventListener('click', showmap);
 
     MARKERS.push(startmarker)
     MARKERS.push(endmarker)
-    let link="https://router.project-osrm.org/route/v1/driving/" + startlatlon.join(',') + ";" + endlatlon.join(',') + "?overview=full&geometries=geojson"
+    let link="https://router.project-osrm.org/route/v1/driving/" + startlatlon[1] + "," + startlatlon[0] + ";" + endlatlon[1] + "," + endlatlon[0] + "?overview=full&geometries=geojson"
     
     let response=await fetch(link)
     let data=await response.json()
    let route=data.routes[0].geometry
    //draw the route on the map
-   new GeoJSON(route).addTo(map)
+   let drawnRoute=new GeoJSON(route).addTo(map)
+   map.fitBounds (drawnRoute.getBounds())
+   let time=document.getElementById("time")
+ time.textContent = "Estimated Time: " + data.routes[0].duration.toFixed(2)/60 + " minutes";
+   DRIVES.push({distance: data.routes[0].distance, duration: data.routes[0].duration})
+   showChart()
  }

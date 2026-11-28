@@ -1,4 +1,5 @@
 <head>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.8.0/chart.min.js" integrity="sha512-sW/w8s4RWTdFFSduOTGtk4isV1+190E/GghVffMA9XczdJ2MDzSzLEubKAs5h0wzgSJOQTRYyaz73L3d6RtJSg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <link rel="stylesheet" href="workout.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.css"
         integrity="sha256-LJzbbQFquR1Trwrwy++9x2Pl6ipfBZUR8Da0GGJ8Wfo=" crossorigin="anonymous">
@@ -11,12 +12,16 @@
 		"https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.js": "sha256-wtAeAyJwpxq8jkj3LfBxdh3sPS3xw9kViJv+AtdXLDE="
 	}
 }
+
 </script>
 </head>
 
 <body>
     <h1>Workout Plan</h1>
     <p>Plan a route, run it, see how you did.</p>
+    <h3 id="time">
+
+    </h3>
     <div class="card">
         <h2>map</h2>
         <div>
@@ -39,7 +44,7 @@
     </div>
     <div class="card">
         <h1>Today vs your last 3 runs</h1>
-        <p>chart is here</p>
+        <div class="chatdiv"><canvas id="runChart"></canvas></div>
         <p>Bars show run quality (%). Distance is under each bar.</p>
     </div>
 
@@ -47,3 +52,4 @@
 <script src="workoutvariablui.js"></script>
 <script src="worktime.js"></script>
 <script type="module" src="workoutmap.js"></script>
+<script  src="chart.js"></script>
